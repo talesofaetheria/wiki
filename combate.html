@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0908">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Descubre armas, defensa, magia y técnicas de combate de Tales of Aetheria por Tier y progresión de Cultivador.">
+  <title>Armas y Ataques por Tier — Tales of Aetheria</title>
+  <link rel="canonical" href="https://talesofaetheria.com/combate.html">
+  <meta property="og:title" content="Armas y Ataques por Tier — Tales of Aetheria">
+  <meta property="og:description" content="Guía oficial de armas, armaduras, magia, habilidades de combate y artes de Cultivador.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://talesofaetheria.com/assets/img/ui/hero-aetheria.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Armas y Ataques por Tier — Tales of Aetheria">
+  <meta name="twitter:description" content="Guía oficial de armas, armaduras, magia, habilidades de combate y artes de Cultivador.">
+  <meta name="twitter:image" content="https://talesofaetheria.com/assets/img/ui/hero-aetheria.jpeg">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"¿Qué tipos de combate existen?","acceptedAnswer":{"@type":"Answer","text":"Tales of Aetheria incluye combate cuerpo a cuerpo, rango, magia, defensa y técnicas de Cultivador."}},
+    {"@type":"Question","name":"¿Cómo progresa el equipo?","acceptedAnswer":{"@type":"Answer","text":"El equipo y las técnicas se organizan por Tiers, desde Free y T1 hasta T7."}}
+  ]}
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="index.html" aria-label="Tales of Aetheria, inicio">
+        <img class="brand-logo" src="assets/img/ui/logo.png" alt="Logo de Tales of Aetheria">
+        <span>Tales of<br>Aetheria</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="primary-nav">
+        Menú
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="economia.html">Economía</a>
+        <a href="habilidades.html">Habilidades</a>
+        <a href="combate.html" aria-current="page">Armas y Ataques</a>
+        <a href="bosses.html">Bosses</a>
+        <a href="quests.html">Quests</a>
+      </nav>
+      <a class="button button-primary header-download" href="index.html#descargas">Descargar</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section section-alt combat-hero">
+      <div class="section-shell">
+        <div class="section-heading">
+          <p class="eyebrow">Wiki de Aetheria / Combate</p>
+          <h1 class="combat-page-title">Armas, Defensa y Artes de Combate — Tales of Aetheria</h1>
+          <p>Triángulo táctico de combate, progresión de equipo T1–T7 y la Senda de los Cultivadores.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section combat-main" aria-labelledby="combat-content-title">
+      <div class="section-shell">
+        <div class="section-heading">
+          <p class="eyebrow">Arsenal y técnicas</p>
+          <h2 id="combat-content-title">Consulta por disciplina</h2>
+          <p>Elige una categoría para ver sus estilos, equipo y progresión.</p>
+        </div>
+        <div class="sub-nav combat-tabs" role="tablist" aria-label="Categorías de combate">
+          <button type="button" role="tab" id="tab-melee" aria-selected="true" aria-controls="panel-melee" data-panel="melee">1. Melee</button>
+          <button type="button" role="tab" id="tab-archery" aria-selected="false" aria-controls="panel-archery" data-panel="archery">2. Arquería</button>
+          <button type="button" role="tab" id="tab-magic" aria-selected="false" aria-controls="panel-magic" data-panel="magic">3. Magia</button>
+          <button type="button" role="tab" id="tab-defense" aria-selected="false" aria-controls="panel-defense" data-panel="defense">4. Defensa</button>
+          <button type="button" role="tab" id="tab-cultivators" aria-selected="false" aria-controls="panel-cultivators" data-panel="cultivators">5. Cultivadores</button>
+        </div>
+        <div class="combat-panels" id="combatPanels">
+          <section class="combat-tab-panel" id="panel-melee" role="tabpanel" aria-labelledby="tab-melee"></section>
+          <section class="combat-tab-panel" id="panel-archery" role="tabpanel" aria-labelledby="tab-archery" hidden></section>
+          <section class="combat-tab-panel" id="panel-magic" role="tabpanel" aria-labelledby="tab-magic" hidden></section>
+          <section class="combat-tab-panel" id="panel-defense" role="tabpanel" aria-labelledby="tab-defense" hidden></section>
+          <section class="combat-tab-panel" id="panel-cultivators" role="tabpanel" aria-labelledby="tab-cultivators" hidden></section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; Tales of Aetheria: Sector de Fractura. Wiki de combate y equipamiento.</p>
+  </footer>
+
+  <script src="js/combate-data.js"></script>
+  <script>
+    const combatData = window.COMBATE_DATA;
+    const numberFormat = new Intl.NumberFormat("es", { maximumFractionDigits: 1 });
+    const panels = {
+      melee: document.querySelector("#panel-melee"),
+      archery: document.querySelector("#panel-archery"),
+      magic: document.querySelector("#panel-magic"),
+      defense: document.querySelector("#panel-defense"),
+      cultivators: document.querySelector("#panel-cultivators")
+    };
+    const tabs = Array.from(document.querySelectorAll(".combat-tabs [role='tab']"));
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function formatNumber(value) {
+      return numberFormat.format(value);
+    }
+
+    function renderTable(label, headings, rows) {
+      return `
+        <div class="combat-table-wrap" role="region" aria-label="${escapeHtml(label)}" tabindex="0">
+          <table class="tabla-wiki combat-table">
+            <thead><tr>${headings.map((heading) => `<th scope="col">${escapeHtml(heading)}</th>`).join("")}</tr></thead>
+            <tbody>${rows.map((row) => `<tr>${row.map((cell, index) => `<${index === 0 ? "th scope=\"row\"" : "td"}>${escapeHtml(cell)}</${index === 0 ? "th" : "td"}>`).join("")}</tr>`).join("")}</tbody>
+          </table>
+        </div>`;
+    }
+
+    function renderCards(cards, className) {
+      return `<div class="${className}">${cards.map((card) => `
+        <article class="card-gold combat-info-card">
+          <span class="card-index">${escapeHtml(card.label)}</span>
+          <h3>${escapeHtml(card.title)}</h3>
+          <p>${escapeHtml(card.description)}</p>
+        </article>`).join("")}</div>`;
+    }
+
+    function provisionalPanel(heading, description, body) {
+      return `
+        <div class="combat-panel-heading">
+          <p class="combat-provisional-tag">Calibración provisional</p>
+          <h3>${escapeHtml(heading)}</h3>
+          <p>${escapeHtml(description)}</p>
+        </div>
+        ${body}`;
+    }
+
+    function renderMelee() {
+      const styleCards = combatData.meleeStyles.map((style, index) => ({
+        label: `Estilo ${index + 1}`,
+        title: style.style,
+        description: style.effect
+      }));
+      const rows = combatData.meleeWeapons.map((weapon) => [
+        weapon.tier,
+        weapon.material,
+        weapon.item,
+        `Nv. ${weapon.requiredLevel}`,
+        `+${weapon.attackBonus}`,
+        `+${weapon.strengthBonus}`,
+        `${formatNumber(weapon.weightKg)} kg`,
+        `${formatNumber(weapon.priceD)} D`
+      ]);
+      return provisionalPanel(
+        "Melee — Cuerpo a Cuerpo",
+        "Estilos de combate y armas desde Free hasta T7.",
+        `${renderCards(styleCards, "combat-style-grid")}
+        <div class="combat-section-block">
+          <h4>Estilos de combate</h4>
+          <p>Preciso prioriza Ataque; Agresivo, Fuerza; Defensivo, Defensa; Controlado reparte la experiencia.</p>
+        </div>
+        <div class="combat-section-block">
+          <h4>Armas Melee por Tier</h4>
+          <p class="combat-table-note">Costes base de fabricación en Dragonita; bonos y pesos estimados.</p>
+          ${renderTable("Armas Melee por Tier", ["Tier", "Material", "Arma", "Requisito", "Bono Ataque", "Bono Fuerza", "Peso", "Coste"], rows)}
+        </div>`
+      );
+    }
+
+    function renderArchery() {
+      const styleCards = combatData.archeryStyles.map((style, index) => ({
+        label: `Estilo ${index + 1}`,
+        title: style.style,
+        description: style.effect
+      }));
+      const weaponRows = combatData.archeryWeapons.map((weapon) => [
+        weapon.tier,
+        weapon.material,
+        weapon.item,
+        `Nv. ${weapon.requiredLevel}`,
+        `+${weapon.rangedBonus}`,
+        `${weapon.rangeMeters} m`,
+        `${weapon.attacksPerMinute}/min`,
+        `${formatNumber(weapon.priceD)} D`
+      ]);
+      const ammoRows = combatData.ammunition.map((ammo) => [
+        ammo.tier,
+        ammo.material,
+        ammo.item,
+        `Nv. ${ammo.requiredLevel}`,
+        `+${ammo.rangedBonus}`,
+        `+${ammo.rangeMeters} m`,
+        ammo.craftSkill,
+        `${formatNumber(ammo.priceD)} D`
+      ]);
+      return provisionalPanel(
+        "Arquería — Combate a Rango",
+        "Arcos, ballestas y munición fabricados con Flechería.",
+        `${renderCards(styleCards, "combat-style-grid")}
+        <div class="combat-section-block">
+          <h4>Arcos y Ballestas</h4>
+          ${renderTable("Arcos y ballestas por Tier", ["Tier", "Material", "Arma", "Requisito", "Bono Rango", "Alcance", "Cadencia", "Coste"], weaponRows)}
+        </div>
+        <div class="combat-section-block">
+          <h4>Flechas y Virotes</h4>
+          ${renderTable("Munición de Arquería por Tier", ["Tier", "Material", "Munición", "Requisito", "Bono Rango", "Alcance extra", "Fabricación", "Coste"], ammoRows)}
+        </div>`
+      );
+    }
+
+    function renderMagic() {
+      const weaponRows = combatData.magicWeapons.map((weapon) => [
+        weapon.tier,
+        weapon.material,
+        weapon.item,
+        `Nv. ${weapon.requiredLevel}`,
+        `+${weapon.magicBonus}`,
+        `+${weapon.manaBonus}`,
+        `${formatNumber(weapon.weightKg)} kg`,
+        `${formatNumber(weapon.priceD)} D`
+      ]);
+      const spellRows = combatData.spells.map((spell) => [
+        spell.name,
+        `Nv. ${spell.level}`,
+        `${spell.mana} Maná`,
+        spell.runes.map((rune) => `${rune.quantity} × ${rune.name}`).join(" + ")
+      ]);
+      return provisionalPanel(
+        "Magia y Runas",
+        "Báculos elementales, orbes astrales y los 20 hechizos del catálogo.",
+        `<div class="combat-section-block">
+          <h4>Báculos y Orbes por Tier</h4>
+          ${renderTable("Báculos y orbes por Tier", ["Tier", "Material", "Arma", "Requisito", "Bono Magia", "Bono Maná", "Peso", "Coste"], weaponRows)}
+        </div>
+        <div class="combat-section-block">
+          <h4>Catálogo de Hechizos</h4>
+          ${renderTable("Hechizos, niveles, maná y runas", ["Hechizo", "Nivel", "Coste", "Runas requeridas"], spellRows)}
+        </div>`
+      );
+    }
+
+    function renderDefense() {
+      const triangleCards = combatData.combatTriangle.map((matchup) => ({
+        label: "Ventaja táctica",
+        title: matchup.style,
+        description: `${matchup.style} ${matchup.advantage}.`
+      }));
+      const familyRows = (family) => combatData.armorSets
+        .filter((set) => set.family === family)
+        .map((set) => [
+          set.tier,
+          set.material,
+          `Nv. ${set.requiredLevel}`,
+          set.pieces.join(", "),
+          `${formatNumber(set.pricePerPieceD)} D`,
+          set.piecePrices.map((piece) => `${piece.item}: ${formatNumber(piece.priceD)} D`).join(" · "),
+          `${formatNumber(set.weightKg)} kg`,
+          set.meleeDefense,
+          set.rangedDefense,
+          set.magicDefense,
+          `${set.bonus}; ${set.weakness}`,
+          set.repairCostD === null ? "—" : `${formatNumber(set.repairCostD)} D`
+        ]);
+      const capeRows = combatData.capes.map((cape) => [
+        cape.tier, cape.item, `Nv. ${cape.requiredLevel}`, `${formatNumber(cape.priceD)} D`, `${formatNumber(cape.weightKg)} kg`,
+        `+${cape.defenseBonus}`, `+${cape.manaQiBonus}`, cape.repairCostD === null ? "—" : `${cape.repairCostD} D`
+      ]);
+      const jewelryRows = combatData.jewelry.map((piece) => [
+        piece.tier, piece.item, `Nv. ${piece.requiredLevel}`, `${formatNumber(piece.priceD)} D`, `${formatNumber(piece.weightKg)} kg`,
+        `+${piece.hybridBonus}`, piece.effect, piece.repairCostD === null ? "—" : `${piece.repairCostD} D`
+      ]);
+      const defenseHeadings = ["Tier", "Material", "Requisito", "Piezas", "Precio base/pieza", "Costes por pieza", "Peso set", "Def. Melee", "Def. Rango", "Def. Magia", "Ventaja / debilidad", "Reparación"];
+      const slots = ["Arma", "Munición", "Casco", "Pechera", "Escudo", "Piernas", "Guantes", "Botas", "Capa", "Amuleto", "Anillo"];
+      return provisionalPanel(
+        "Defensa, Armaduras y Joyería",
+        "Las 11 ranuras del personaje, sus familias tácticas y equipo por Tier.",
+        `${renderCards(triangleCards, "combat-triangle-grid")}
+        <div class="combat-section-block">
+          <h4>Ranuras de equipamiento</h4>
+          <p>${slots.map(escapeHtml).join(" · ")}</p>
+        </div>
+        <div class="combat-section-block">
+          <h4>Placas Pesadas</h4>
+          <p>Herrería · fuertes contra Melee · débiles contra Magia.</p>
+          ${renderTable("Placas pesadas por Tier", defenseHeadings, familyRows("Placas Pesadas"))}
+        </div>
+        <div class="combat-section-block">
+          <h4>Cuero Reforzado</h4>
+          <p>Artesanía · fuerte contra Magia · débil contra Melee.</p>
+          ${renderTable("Cuero reforzado por Tier", defenseHeadings, familyRows("Cuero Reforzado"))}
+        </div>
+        <div class="combat-section-block">
+          <h4>Túnicas Rúnicas</h4>
+          <p>Artesanía / Cultivo · fuertes contra Rango, potencian Maná / Qi y son débiles contra Melee.</p>
+          ${renderTable("Túnicas rúnicas por Tier", defenseHeadings, familyRows("Túnicas Rúnicas"))}
+        </div>
+        <div class="combat-section-block">
+          <h4>Capas</h4>
+          ${renderTable("Capas por Tier", ["Tier", "Pieza", "Requisito", "Precio base", "Peso", "Bono Defensa", "Bono Maná / Qi", "Reparación"], capeRows)}
+        </div>
+        <div class="combat-section-block">
+          <h4>Amuletos y Anillos</h4>
+          ${renderTable("Joyería por Tier", ["Tier", "Pieza", "Requisito", "Precio base", "Peso", "Bono híbrido", "Efecto", "Reparación"], jewelryRows)}
+        </div>`
+      );
+    }
+
+    function formatMeditation(minutes) {
+      if (minutes < 60) return `${minutes} min`;
+      const hours = Math.floor(minutes / 60);
+      const remainder = minutes % 60;
+      return remainder ? `${hours} h ${remainder} min` : `${hours} h`;
+    }
+
+    function renderCultivators() {
+      const pillRows = combatData.cultivationPills.map((pill) => [
+        pill.realm,
+        pill.pill,
+        `Nv. ${pill.level}`,
+        formatMeditation(pill.meditationMinutes),
+        pill.qiBonus
+      ]);
+      const attackRows = combatData.specialAttacks.map((attack) => [
+        attack.id,
+        attack.style,
+        attack.name,
+        `Nv. ${attack.level}`,
+        `${attack.qiCost} Qi`,
+        attack.runes,
+        `${formatNumber(attack.damageMultiplier)}×`
+      ]);
+      const featureCards = [
+        {
+          label: `Nv. ${combatData.protectorDome.requiredLevel}`,
+          title: combatData.protectorDome.name,
+          description: `${combatData.protectorDome.effect} Duración estimada: ${combatData.protectorDome.durationSeconds} s; coste: ${combatData.protectorDome.qiCost} Qi.`
+        },
+        {
+          label: `Nv. ${combatData.spiritualSwordFlight.requiredLevel}`,
+          title: combatData.spiritualSwordFlight.name,
+          description: `Técnica de desplazamiento aéreo. Coste estimado: ${combatData.spiritualSwordFlight.qiCostPerMinute} Qi/min; duración: ${combatData.spiritualSwordFlight.durationMinutes} min.`
+        }
+      ];
+      return provisionalPanel(
+        "Cultivadores — Qi y Técnicas Especiales",
+        "Reinos de cultivo, píldoras, meditación y técnicas especiales.",
+        `${renderCards(featureCards, "combat-feature-grid")}
+        <div class="combat-section-block">
+          <h4>Reinos de Cultivo y Píldoras</h4>
+          <p>La meditación indicada es el tiempo estimado para asimilar cada píldora.</p>
+          ${renderTable("Píldoras y reinos de cultivo", ["Reino", "Píldora", "Nivel", "Meditación", "Bono Qi estimado"], pillRows)}
+        </div>
+        <div class="combat-section-block">
+          <h4>Los 9 Ataques Especiales</h4>
+          <p>Multiplicador de daño relativo al ataque base; coste de runas y Qi provisional.</p>
+          ${renderTable("Ataques especiales de Cultivadores", ["ID", "Estilo", "Técnica", "Nivel", "Coste Qi", "Runas", "Daño"], attackRows)}
+        </div>`
+      );
+    }
+
+    panels.melee.innerHTML = renderMelee();
+    panels.archery.innerHTML = renderArchery();
+    panels.magic.innerHTML = renderMagic();
+    panels.defense.innerHTML = renderDefense();
+    panels.cultivators.innerHTML = renderCultivators();
+
+    function activateTab(tab) {
+      const panelKey = tab.dataset.panel;
+      tabs.forEach((item) => {
+        const selected = item === tab;
+        item.setAttribute("aria-selected", String(selected));
+        item.tabIndex = selected ? 0 : -1;
+      });
+      Object.keys(panels).forEach((key) => {
+        panels[key].hidden = key !== panelKey;
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activateTab(tab));
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex = index;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        tabs[nextIndex].focus();
+        activateTab(tabs[nextIndex]);
+      });
+    });
+
+    activateTab(tabs[0]);
+
+    document.querySelector(".menu-toggle").addEventListener("click", (event) => {
+      const menuToggle = event.currentTarget;
+      const primaryNav = document.querySelector("#primary-nav");
+      const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+      primaryNav.classList.toggle("is-open", !isExpanded);
+    });
+
+    document.querySelector("#primary-nav").addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        document.querySelector(".menu-toggle").setAttribute("aria-expanded", "false");
+        document.querySelector("#primary-nav").classList.remove("is-open");
+      }
+    });
+  </script>
+</body>
+</html>

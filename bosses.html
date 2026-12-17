@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0908">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Bestiario oficial de Tales of Aetheria: descubre los 134 bosses de la Isla Mundo Free, 91 islas Member y Subterráneos.">
+  <title>134 Bosses y Dragones Supremos — Tales of Aetheria</title>
+  <link rel="canonical" href="https://talesofaetheria.com/bosses.html">
+  <meta property="og:title" content="134 Bosses y Dragones Supremos — Tales of Aetheria">
+  <meta property="og:description" content="Consulta niveles, territorios, Tier, debilidades y recompensas de los guardianes de Aetheria.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://talesofaetheria.com/assets/img/ui/hero-aetheria.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="134 Bosses y Dragones Supremos — Tales of Aetheria">
+  <meta name="twitter:description" content="Consulta niveles, territorios, Tier, debilidades y recompensas de los guardianes de Aetheria.">
+  <meta name="twitter:image" content="https://talesofaetheria.com/assets/img/ui/hero-aetheria.jpeg">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"¿Cuántos bosses tiene el juego?","acceptedAnswer":{"@type":"Answer","text":"Tales of Aetheria incluye 134 fichas: 10 bosses Free, 91 bosses de superficie, 10 jefes abisales y 23 Dragones Supremos."}},
+    {"@type":"Question","name":"¿Dónde aparecen los Dragones Supremos?","acceptedAnswer":{"@type":"Answer","text":"Los Dragones Supremos aparecen en las Cumbres de Fractura y ocupan los niveles más altos del endgame."}}
+  ]}
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="index.html" aria-label="Tales of Aetheria, inicio">
+        <img class="brand-logo" src="assets/img/ui/logo.png" alt="Logo de Tales of Aetheria">
+        <span>Tales of<br>Aetheria</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="primary-nav">
+        Menú
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="economia.html">Economía</a>
+        <a href="habilidades.html">Habilidades</a>
+        <a href="combate.html">Armas y Ataques</a>
+        <a href="bosses.html" aria-current="page">Bosses</a>
+        <a href="quests.html">Quests</a>
+      </nav>
+      <a class="button button-primary header-download" href="index.html#descargas">Descargar</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section section-alt boss-hero">
+      <div class="section-shell">
+        <div class="section-heading">
+          <p class="eyebrow">Wiki de Aetheria / Bestiario</p>
+          <h1 class="boss-page-title">Bestiario Oficial — Los 134 Guardianes de Aetheria</h1>
+          <p>134 Bosses · 10 Free · 91 Member Superficie · 33 Subterráneos y Dragones Supremos</p>
+        </div>
+        <label class="quest-search-label" for="bossSearch">Buscar por nombre, territorio o Tier</label>
+        <input
+          class="quest-search"
+          id="bossSearch"
+          type="search"
+          placeholder="Ej.: Aetherion, Japón o T7"
+          autocomplete="off">
+        <p class="boss-source-note">Los 91 territorios Member se derivan provisionalmente de las misiones #26–#117, excluyendo Isla Mundo Free. Los HP se escalan linealmente a los anclajes indicados; los perfiles de ataque, inmunidades y debilidades son asignaciones iniciales.</p>
+      </div>
+    </section>
+
+    <section class="section boss-index-section" aria-labelledby="boss-index-title">
+      <div class="section-shell">
+        <div class="section-heading">
+          <p class="eyebrow">Índice de guardianes</p>
+          <h2 id="boss-index-title">Explora el bestiario</h2>
+          <p>Selecciona un boss para abrir su ficha enciclopédica.</p>
+        </div>
+        <div class="boss-index-grid">
+          <section class="boss-index-panel" aria-labelledby="free-boss-index-title">
+            <h3 id="free-boss-index-title">Bosses Free (10)</h3>
+            <div class="boss-index-links" id="freeBossIndex"></div>
+          </section>
+          <section class="boss-index-panel" aria-labelledby="surface-boss-index-title">
+            <h3 id="surface-boss-index-title">Bosses Member — Superficie (91)</h3>
+            <div class="boss-index-links" id="surfaceBossIndex"></div>
+          </section>
+          <section class="boss-index-panel" aria-labelledby="depths-boss-index-title">
+            <h3 id="depths-boss-index-title">Subterráneos y Dragones Supremos (33)</h3>
+            <div class="boss-index-links" id="depthsBossIndex"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt boss-details-section" id="bossDetailsSection" aria-labelledby="boss-details-title">
+      <div class="section-shell">
+        <div class="section-heading">
+          <p class="eyebrow">Ficha de combate</p>
+          <h2 id="boss-details-title">Guardianes de Aetheria</h2>
+          <p>Territorio, Tier, nivel, estadísticas, inmunidades y recompensas.</p>
+        </div>
+        <div class="sub-nav boss-tabs" role="tablist" aria-label="Clasificación de bosses">
+          <button type="button" role="tab" id="tab-free" aria-selected="true" aria-controls="bossPanel" data-category="free">Bosses Free (10)</button>
+          <button type="button" role="tab" id="tab-surface" aria-selected="false" aria-controls="bossPanel" data-category="surface">Member: Superficie (91)</button>
+          <button type="button" role="tab" id="tab-depths" aria-selected="false" aria-controls="bossPanel" data-category="depths">Member: Subterráneos y Dragones (33)</button>
+        </div>
+        <p class="boss-result-count" id="bossResultCount" aria-live="polite"></p>
+        <div id="bossPanel" class="boss-panel" role="tabpanel" aria-labelledby="tab-free"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; Tales of Aetheria: Sector de Fractura. Wiki y bestiario oficial.</p>
+  </footer>
+
+  <script src="js/misiones-data.js"></script>
+  <script src="js/bosses-data.js"></script>
+  <script>
+    const bossData = window.BOSSES_DATA;
+    const searchInput = document.querySelector("#bossSearch");
+    const bossPanel = document.querySelector("#bossPanel");
+    const resultCount = document.querySelector("#bossResultCount");
+    const tabs = Array.from(document.querySelectorAll(".boss-tabs [role='tab']"));
+    const categories = {
+      free: { label: "Bosses Free", total: bossData.totals.free, index: "freeBossIndex", bosses: bossData.free },
+      surface: { label: "Bosses Member — Superficie", total: bossData.totals.surface, index: "surfaceBossIndex", bosses: bossData.surface },
+      depths: { label: "Subterráneos y Dragones Supremos", total: bossData.totals.depths, index: "depthsBossIndex", bosses: bossData.depths }
+    };
+    let activeCategory = "free";
+    let searchQuery = "";
+
+    function normalizeText(value) {
+      return value
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLocaleLowerCase("es");
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function getFilteredBosses(category) {
+      const query = normalizeText(searchQuery.trim());
+      if (!query) return categories[category].bosses;
+      return categories[category].bosses.filter((boss) =>
+        normalizeText(`${boss.name} ${boss.territory} ${boss.tier}`).includes(query)
+      );
+    }
+
+    function renderIndexes() {
+      Object.keys(categories).forEach((category) => {
+        const index = document.querySelector(`#${categories[category].index}`);
+        const bosses = getFilteredBosses(category);
+        index.replaceChildren();
+
+        if (bosses.length === 0) {
+          const emptyMessage = document.createElement("p");
+          emptyMessage.className = "boss-empty-message";
+          emptyMessage.textContent = `No hay bosses de ${categories[category].label} que coincidan con la búsqueda.`;
+          index.append(emptyMessage);
+          return;
+        }
+
+        bosses.forEach((boss) => {
+          const button = document.createElement("button");
+          button.className = "boss-index-link";
+          button.type = "button";
+          button.dataset.bossId = String(boss.id);
+          button.dataset.category = category;
+          button.innerHTML = `<span class="quest-index-number">#${boss.id}</span><span>${escapeHtml(boss.name)}</span><small>${escapeHtml(boss.territory)} · ${escapeHtml(boss.tier)} · Nv. ${boss.level}</small>`;
+          index.append(button);
+        });
+      });
+    }
+
+    function pendingValue(value) {
+      if (Array.isArray(value)) return value.length ? value.map(escapeHtml).join(", ") : "Pendiente (Paso 2)";
+      return value === null || value === undefined ? "Pendiente (Paso 2)" : escapeHtml(value);
+    }
+
+    function formatNumber(value) {
+      return new Intl.NumberFormat("es", { maximumFractionDigits: 2 }).format(value);
+    }
+
+    function renderBossCard(boss, category) {
+      const detail = document.createElement("details");
+      detail.className = "card-gold boss-card";
+      detail.id = `boss-${category}-${boss.id}`;
+      detail.dataset.bossId = String(boss.id);
+      const stats = boss.stats;
+      const drops = stats.rareDrops.length
+        ? stats.rareDrops.map((drop) => `<tr><th scope="row">${escapeHtml(drop.name)}</th><td>${formatNumber(drop.chance)}%</td></tr>`).join("")
+        : '<tr><th scope="row" colspan="2">Drops y porcentajes pendientes (Paso 2)</th></tr>';
+
+      detail.innerHTML = `
+        <summary>
+          <span class="quest-index-number">#${boss.id}</span>
+          <span class="quest-card-title">${escapeHtml(boss.name)}</span>
+          <span class="quest-difficulty">${escapeHtml(boss.tier)} · Nv. ${boss.level}</span>
+        </summary>
+        <div class="boss-card-body">
+          <aside class="infobox boss-infobox">
+            <h3>Ficha del guardián</h3>
+            <table class="tabla-wiki">
+              <tbody>
+                <tr><th scope="row">Territorio</th><td>${escapeHtml(boss.territory)}</td></tr>
+                <tr><th scope="row">Tier</th><td>${escapeHtml(boss.tier)}</td></tr>
+                <tr><th scope="row">Nivel</th><td>${boss.level}</td></tr>
+                <tr><th scope="row">Puntos de Vida</th><td>${formatNumber(stats.hp)} HP</td></tr>
+                <tr><th scope="row">Estilo de Ataque</th><td>${pendingValue(stats.attackStyle)}</td></tr>
+                <tr><th scope="row">Inmunidades</th><td>${pendingValue(stats.immunities)}</td></tr>
+                <tr><th scope="row">Debilidades</th><td>${pendingValue(stats.weaknesses)}</td></tr>
+                <tr><th scope="row">Drop directo de Dragonita</th><td>${formatNumber(stats.baseDragonita)} D (${stats.dragonitaChance}%)</td></tr>
+                <tr><th scope="row">Drop de Aether</th><td>${stats.aetherReward === 0 ? "0 Æ — sin drop" : "No especificado"}</td></tr>
+              </tbody>
+            </table>
+          </aside>
+          <section class="boss-drops">
+            <h3>Tabla de Drops Raros</h3>
+            <table class="tabla-wiki">
+              <thead><tr><th scope="col">Objeto</th><th scope="col">Probabilidad</th></tr></thead>
+              <tbody>${drops}</tbody>
+            </table>
+          </section>
+        </div>`;
+      return detail;
+    }
+
+    function renderBossPanel() {
+      const bosses = getFilteredBosses(activeCategory);
+      bossPanel.replaceChildren();
+      bossPanel.setAttribute("aria-labelledby", `tab-${activeCategory}`);
+
+      if (bosses.length === 0) {
+        const emptyState = document.createElement("div");
+        emptyState.className = "boss-empty-state";
+        emptyState.textContent = `No hay bosses de ${categories[activeCategory].label} que coincidan con la búsqueda.`;
+        bossPanel.append(emptyState);
+        resultCount.textContent = `0 de ${categories[activeCategory].total} bosses coinciden con la búsqueda.`;
+        return;
+      }
+
+      bosses.forEach((boss) => bossPanel.append(renderBossCard(boss, activeCategory)));
+      resultCount.textContent = `${bosses.length} de ${categories[activeCategory].total} bosses de ${categories[activeCategory].label}${searchQuery.trim() ? " coinciden con la búsqueda" : " cargados"}.`;
+    }
+
+    function setActiveCategory(category) {
+      activeCategory = category;
+      tabs.forEach((tab) => {
+        const selected = tab.dataset.category === category;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      renderBossPanel();
+    }
+
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      renderIndexes();
+      renderBossPanel();
+    });
+
+    tabs.forEach((tab) => tab.addEventListener("click", () => {
+      setActiveCategory(tab.dataset.category);
+    }));
+
+    document.querySelector(".boss-index-grid").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-boss-id]");
+      if (!button) return;
+      const category = button.dataset.category;
+      setActiveCategory(category);
+      const selectedBoss = document.querySelector(`#boss-${category}-${button.dataset.bossId}`);
+      if (selectedBoss) {
+        selectedBoss.open = true;
+        selectedBoss.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    document.querySelector(".menu-toggle").addEventListener("click", (event) => {
+      const menuToggle = event.currentTarget;
+      const primaryNav = document.querySelector("#primary-nav");
+      const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+      primaryNav.classList.toggle("is-open", !isExpanded);
+    });
+
+    document.querySelector("#primary-nav").addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        document.querySelector(".menu-toggle").setAttribute("aria-expanded", "false");
+        document.querySelector("#primary-nav").classList.remove("is-open");
+      }
+    });
+
+    renderIndexes();
+    setActiveCategory("free");
+  </script>
+</body>
+</html>

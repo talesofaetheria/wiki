@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0908">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Diario oficial de las 221 misiones de Tales of Aetheria: 25 Quests Free, 167 Member y 29 miniquests.">
+  <title>221 Quests, Misiones y Miniquests — Tales of Aetheria</title>
+  <link rel="canonical" href="https://talesofaetheria.com/quests.html">
+  <meta property="og:title" content="221 Quests, Misiones y Miniquests — Tales of Aetheria">
+  <meta property="og:description" content="Consulta requisitos de habilidades, territorios, recompensas y desbloqueos de todas las misiones.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://talesofaetheria.com/assets/img/ui/hero-aetheria.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="221 Quests, Misiones y Miniquests — Tales of Aetheria">
+  <meta name="twitter:description" content="Consulta requisitos de habilidades, territorios, recompensas y desbloqueos de todas las misiones.">
+  <meta name="twitter:image" content="https://talesofaetheria.com/assets/img/ui/hero-aetheria.jpeg">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"¿Cuántas quests tiene Tales of Aetheria?","acceptedAnswer":{"@type":"Answer","text":"El diario contiene 221 misiones: 25 Free, 167 Member y 29 miniquests o sub-quests."}},
+    {"@type":"Question","name":"¿Qué requisitos tienen las quests?","acceptedAnswer":{"@type":"Answer","text":"Las misiones pueden exigir entre 2 y 7 habilidades reales, según sean Free, Member o miniquests."}},
+    {"@type":"Question","name":"¿Las quests dan Dragonita y EXP?","acceptedAnswer":{"@type":"Answer","text":"Sí. Las recompensas incluyen Dragonita, EXP directa en habilidades, desbloqueos y 1 Punto de Quest."}}
+  ]}
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="index.html" aria-label="Tales of Aetheria, inicio">
+        <img class="brand-logo" src="assets/img/ui/logo.png" alt="Logo de Tales of Aetheria">
+        <span>Tales of<br>Aetheria</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="primary-nav">
+        Menú
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="economia.html">Economía</a>
+        <a href="habilidades.html">Habilidades</a>
+        <a href="combate.html">Armas y Ataques</a>
+        <a href="bosses.html">Bosses</a>
+        <a href="quests.html" aria-current="page">Quests</a>
+      </nav>
+      <a class="button button-primary header-download" href="index.html#descargas">Descargar</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section section-alt quest-hero">
+      <div class="section-shell">
+        <div class="section-heading">
+          <p class="eyebrow">Wiki de Aetheria / Diario</p>
+          <h1 class="quest-page-title">Diario de Misiones — Tales of Aetheria</h1>
+          <p>221 Misiones Totales · 25 Free · 167 Member · 29 Miniquests</p>
+        </div>
+        <label class="quest-search-label" for="questSearch">Buscar por nombre o territorio</label>
+        <input
+          class="quest-search"
+          id="questSearch"
+          type="search"
+          placeholder="Ej.: La lámpara del muelle o Puerto Bruma"
+          autocomplete="off">
+        <p class="quest-source-note">Contenido provisional: las Quests Free son un borrador original; las Member #26–#192 y Miniquests #193–#221 se desarrollaron a partir de los títulos y territorios recibidos. No se encontró <code>BaseDatosMisiones.gd</code>, así que los detalles generados pueden ajustarse si compartes la fuente.</p>
+      </div>
+    </section>
+
+    <section class="section quest-index-section" aria-labelledby="quest-index-title">
+      <div class="section-shell">
+        <div class="section-heading">
+          <p class="eyebrow">Índice de misiones</p>
+          <h2 id="quest-index-title">Explora el diario</h2>
+          <p>Selecciona una misión para abrir su ficha detallada.</p>
+        </div>
+        <div class="quest-index-grid">
+          <section class="quest-index-panel" aria-labelledby="free-index-title">
+            <h3 id="free-index-title">Quests Free — 25</h3>
+            <div class="quest-index-links" id="freeQuestIndex"></div>
+          </section>
+          <section class="quest-index-panel" aria-labelledby="member-index-title">
+            <h3 id="member-index-title">Quests Member — 167</h3>
+            <div class="quest-index-links" id="memberQuestIndex"></div>
+          </section>
+          <section class="quest-index-panel" aria-labelledby="mini-index-title">
+            <h3 id="mini-index-title">Miniquests y Sub-quests — 29</h3>
+            <div class="quest-index-links" id="miniQuestIndex"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt quest-details-section" id="questDetailsSection" aria-labelledby="quest-details-title">
+      <div class="section-shell">
+        <div class="section-heading">
+          <p class="eyebrow">Guías y recompensas</p>
+          <h2 id="quest-details-title">Fichas de misión</h2>
+          <p>Consulta territorio, dificultad, requisitos, recursos, pasos y recompensas.</p>
+        </div>
+        <div class="sub-nav quest-tabs" role="tablist" aria-label="Categorías de misiones">
+          <button type="button" role="tab" id="tab-free" aria-selected="true" aria-controls="questPanel" data-category="free">Quests Free</button>
+          <button type="button" role="tab" id="tab-member" aria-selected="false" aria-controls="questPanel" data-category="member">Quests Member</button>
+          <button type="button" role="tab" id="tab-miniquests" aria-selected="false" aria-controls="questPanel" data-category="miniquests">Miniquests y Sub-quests</button>
+        </div>
+        <p class="quest-result-count" id="questResultCount" aria-live="polite"></p>
+        <div id="questPanel" class="quest-panel" role="tabpanel" aria-labelledby="tab-free"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; Tales of Aetheria: Sector de Fractura. Wiki y diario de misiones.</p>
+  </footer>
+
+  <script src="js/misiones-data.js"></script>
+  <script>
+    const missionData = window.MISIONES_DATA;
+    const searchInput = document.querySelector("#questSearch");
+    const questPanel = document.querySelector("#questPanel");
+    const resultCount = document.querySelector("#questResultCount");
+    const tabs = Array.from(document.querySelectorAll(".quest-tabs [role='tab']"));
+    const categoryIndexes = {
+      free: "freeQuestIndex",
+      member: "memberQuestIndex",
+      miniquests: "miniQuestIndex"
+    };
+    const categoryLabels = {
+      free: "Quests Free",
+      member: "Quests Member",
+      miniquests: "Miniquests y Sub-quests"
+    };
+    let activeCategory = "free";
+    let searchQuery = "";
+
+    function normalizeText(value) {
+      return value
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLocaleLowerCase("es");
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function getFilteredQuests(category) {
+      const query = normalizeText(searchQuery.trim());
+      if (!query) return missionData[category];
+      return missionData[category].filter((quest) =>
+        normalizeText(`${quest.title} ${quest.territory}`).includes(query)
+      );
+    }
+
+    function setActiveCategory(category) {
+      activeCategory = category;
+      tabs.forEach((tab) => {
+        const selected = tab.dataset.category === category;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      renderQuestPanel();
+    }
+
+    function renderIndexCategory(category) {
+      const index = document.querySelector(`#${categoryIndexes[category]}`);
+      const quests = getFilteredQuests(category);
+      index.replaceChildren();
+
+      if (missionData[category].length === 0) {
+        const placeholder = document.createElement("div");
+        placeholder.className = "quest-index-placeholder";
+        const emptyMessage = document.createElement("p");
+        emptyMessage.textContent = `${missionData.totals[category]} espacios reservados; las fichas se añadirán en el siguiente bloque.`;
+        const categoryButton = document.createElement("button");
+        categoryButton.className = "quest-category-link";
+        categoryButton.type = "button";
+        categoryButton.dataset.category = category;
+        categoryButton.textContent = `Ver pestaña ${categoryLabels[category]}`;
+        placeholder.append(emptyMessage, categoryButton);
+        index.append(placeholder);
+        return;
+      }
+
+      if (quests.length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.className = "quest-empty-message";
+        emptyMessage.textContent = `No hay misiones de ${categoryLabels[category]} que coincidan con la búsqueda.`;
+        index.append(emptyMessage);
+        return;
+      }
+
+      quests.forEach((quest) => {
+        const button = document.createElement("button");
+        button.className = "quest-index-link";
+        button.type = "button";
+        button.dataset.questId = String(quest.id);
+        button.dataset.category = category;
+        button.innerHTML = `<span class="quest-index-number">#${quest.id}</span><span>${escapeHtml(quest.title)}</span><small>${escapeHtml(quest.territory)}</small>`;
+        index.append(button);
+      });
+    }
+
+    function renderIndex() {
+      Object.keys(categoryIndexes).forEach(renderIndexCategory);
+    }
+
+    function renderQuestCard(quest, category) {
+      const detail = document.createElement("details");
+      detail.className = "card-gold quest-card";
+      detail.id = `quest-${category}-${quest.id}`;
+      detail.dataset.questId = String(quest.id);
+
+      const requirements = quest.requirements.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+      const skillRequirements = (quest.skillRequirements || ["No especificado en este bloque"])
+        .map((item) => `<li>${escapeHtml(item)}</li>`)
+        .join("");
+      const resources = quest.resources.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+      const steps = quest.steps.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+
+      detail.innerHTML = `
+        <summary>
+          <span class="quest-index-number">#${quest.id}</span>
+          <span class="quest-card-title">${escapeHtml(quest.title)}</span>
+          <span class="quest-difficulty">${escapeHtml(quest.difficulty)}</span>
+        </summary>
+        <div class="quest-card-body">
+          <div class="quest-meta-grid">
+            <div class="quest-meta-item"><h4>Territorio</h4><p>${escapeHtml(quest.territory)}</p></div>
+            <div class="quest-meta-item"><h4>Dificultad</h4><p>${escapeHtml(quest.difficulty)}</p></div>
+            <div class="quest-meta-item"><h4>Requisitos previos</h4><ul>${requirements}</ul></div>
+            <div class="quest-meta-item"><h4>Requisitos de habilidad</h4><ul>${skillRequirements}</ul></div>
+            <div class="quest-meta-item"><h4>Recursos</h4><ul>${resources}</ul></div>
+          </div>
+          <div class="quest-steps">
+            <h4>Pasos detallados</h4>
+            <ol>${steps}</ol>
+          </div>
+          <div class="quest-rewards">
+            <h4>Recompensas</h4>
+            <ul>
+              <li><strong>${quest.rewards.dragonita} D</strong> Dragonita</li>
+              <li><strong>${quest.rewards.exp} EXP</strong></li>
+              ${(quest.rewards.expSkills || []).map((entry) => `<li><strong>${entry.exp} EXP</strong> directa en ${escapeHtml(entry.skill)}</li>`).join("")}
+              <li><strong>+${quest.rewards.questPoints} Punto de Quest</strong></li>
+              ${quest.unlock ? `<li><strong>Desbloqueo:</strong> ${escapeHtml(quest.unlock)}</li>` : ""}
+            </ul>
+          </div>
+        </div>`;
+      return detail;
+    }
+
+    function renderQuestPanel() {
+      const categoryData = {
+        free: { label: "Quests Free", quests: missionData.free, total: missionData.totals.free },
+        member: { label: "Quests Member", quests: missionData.member, total: missionData.totals.member },
+        miniquests: { label: "Miniquests y Sub-quests", quests: missionData.miniquests, total: missionData.totals.miniquests }
+      }[activeCategory];
+
+      questPanel.replaceChildren();
+      questPanel.setAttribute("aria-labelledby", `tab-${activeCategory}`);
+
+      if (categoryData.quests.length === 0) {
+        const emptyState = document.createElement("div");
+        emptyState.className = "quest-empty-state";
+        emptyState.innerHTML = `<h3>${categoryData.label}</h3><p>Este bloque está preparado para ${categoryData.total} misiones, pero sus fichas todavía no se han cargado.</p>`;
+        questPanel.append(emptyState);
+        resultCount.textContent = `0 de ${categoryData.total} fichas cargadas en ${categoryData.label}.`;
+        return;
+      }
+
+      const quests = getFilteredQuests(activeCategory);
+      if (quests.length === 0) {
+        const emptyState = document.createElement("div");
+        emptyState.className = "quest-empty-state";
+        emptyState.textContent = `No hay misiones de ${categoryData.label} que coincidan con la búsqueda.`;
+        questPanel.append(emptyState);
+        resultCount.textContent = `0 de ${categoryData.total} fichas coinciden con la búsqueda.`;
+        return;
+      }
+
+      quests.forEach((quest) => questPanel.append(renderQuestCard(quest, activeCategory)));
+      resultCount.textContent = `${quests.length} de ${categoryData.total} fichas de ${categoryData.label}${searchQuery.trim() ? " coinciden con la búsqueda" : " cargadas"}.`;
+    }
+
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      renderIndex();
+      renderQuestPanel();
+    });
+
+    tabs.forEach((tab) => tab.addEventListener("click", () => {
+      setActiveCategory(tab.dataset.category);
+    }));
+
+    document.querySelector(".quest-index-grid").addEventListener("click", (event) => {
+      const missionButton = event.target.closest("[data-quest-id]");
+      if (missionButton) {
+        const category = missionButton.dataset.category;
+        setActiveCategory(category);
+        const selectedQuest = document.querySelector(`#quest-${category}-${missionButton.dataset.questId}`);
+        if (selectedQuest) {
+          selectedQuest.open = true;
+          selectedQuest.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        return;
+      }
+
+      const categoryButton = event.target.closest("[data-category]");
+      if (categoryButton) {
+        setActiveCategory(categoryButton.dataset.category);
+        document.querySelector("#questDetailsSection").scrollIntoView({ behavior: "smooth" });
+      }
+    });
+
+    document.querySelector(".menu-toggle").addEventListener("click", (event) => {
+      const menuToggle = event.currentTarget;
+      const primaryNav = document.querySelector("#primary-nav");
+      const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+      primaryNav.classList.toggle("is-open", !isExpanded);
+    });
+
+    document.querySelector("#primary-nav").addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        document.querySelector(".menu-toggle").setAttribute("aria-expanded", "false");
+        document.querySelector("#primary-nav").classList.remove("is-open");
+      }
+    });
+
+    renderIndex();
+    setActiveCategory("free");
+  </script>
+</body>
+</html>
